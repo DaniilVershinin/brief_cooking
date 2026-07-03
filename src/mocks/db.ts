@@ -173,42 +173,35 @@ export const bookings: Booking[] = [
   }
 ];
 
+const initialSlots = slots.map((slot) => ({
+  ...slot,
+  program: { ...slot.program, menu: [...slot.program.menu] },
+  chef: { ...slot.chef },
+  studio: { ...slot.studio }
+}));
+
+const initialBookings = bookings.map((booking) => ({
+  ...booking,
+  review: booking.review ? { ...booking.review } : null
+}));
+
 export function resetMockDb() {
+  slots.splice(
+    0,
+    slots.length,
+    ...initialSlots.map((slot) => ({
+      ...slot,
+      program: { ...slot.program, menu: [...slot.program.menu] },
+      chef: { ...slot.chef },
+      studio: { ...slot.studio }
+    }))
+  );
+
   bookings.splice(0, bookings.length);
   bookings.push(
-    {
-      id: "booking-active",
-      slotId: "slot-oven",
-      status: "active",
-      clientName: "Мария",
-      phone: "+79990000000",
-      equipment: "own",
-      allergies: "Нет",
-      createdAt: at(-1, 12),
-      review: null
-    },
-    {
-      id: "booking-studio-cancelled",
-      slotId: "slot-cancelled",
-      status: "cancelled_by_studio",
-      clientName: "Мария",
-      phone: "+79990000000",
-      equipment: "rent",
-      allergies: "Орехи",
-      createdAt: at(-1, 13),
-      studioCancellationReason: "Сорвалась поставка свежих морепродуктов",
-      review: null
-    },
-    {
-      id: "booking-completed",
-      slotId: "slot-completed",
-      status: "completed",
-      clientName: "Мария",
-      phone: "+79990000000",
-      equipment: "rent",
-      allergies: "",
-      createdAt: at(-5, 11),
-      review: null
-    }
+    ...initialBookings.map((booking) => ({
+      ...booking,
+      review: booking.review ? { ...booking.review } : null
+    }))
   );
 }

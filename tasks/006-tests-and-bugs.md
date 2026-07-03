@@ -1,0 +1,29 @@
+# Task 006: Generate test cases, find bugs, and fix them
+
+## Goal
+
+Create test cases for MVP scenarios and fix 1 to 3 bugs found during verification.
+
+## Related requirements
+
+- R-004: no double booking on backend boundary.
+- R-009: cancelled slot cannot be booked.
+- R-012: completed class can be reviewed.
+- R-013: empty state is shown when no slots are returned.
+
+## Prompts used
+
+- "реализовывай план!"
+- "продолжай"
+
+## Work done
+
+- Added manual test cases in `docs/test-cases.md`.
+- Added automated tests for slot list rendering, booking creation, cancelled-slot blocking, and mock isolation.
+- Found and fixed documented bug(s) in `bugs/`.
+
+## Manual check
+
+- Run `npm run test:run`.
+- Run `npm run build`.
+- Open the dev server and verify main flows manually.
