@@ -86,6 +86,9 @@ export const handlers = [
   http.post("/api/bookings/:bookingId/cancel", ({ params }) => {
     const booking = bookings.find((item) => item.id === params.bookingId);
     if (!booking) return apiError(404, "BOOKING_NOT_FOUND", "Запись не найдена");
+    if (booking.status !== "active") {
+      return apiError(409, "BOOKING_NOT_ACTIVE", "Отменить можно только активную запись");
+    }
 
     const slot = slots.find((item) => item.id === booking.slotId);
     if (!slot) return apiError(404, "SLOT_NOT_FOUND", "Класс не найден");

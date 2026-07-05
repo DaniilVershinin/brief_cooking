@@ -52,6 +52,16 @@ describe("Chef Table client app", () => {
     await waitFor(() => expect(screen.getByText("Итальянская база")).toBeInTheDocument());
   });
 
+  it("rejects cancellation for non-active bookings", async () => {
+    const response = await fetch("/api/bookings/booking-studio-cancelled/cancel", {
+      method: "POST"
+    });
+    const error = await response.json();
+
+    expect(response.status).toBe(409);
+    expect(error.code).toBe("BOOKING_NOT_ACTIVE");
+  });
+
   it("starts every test from the original slot availability", async () => {
     const response = await fetch("/api/slots/slot-italy");
     const slot = await response.json();
