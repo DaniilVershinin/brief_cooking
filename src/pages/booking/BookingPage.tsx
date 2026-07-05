@@ -44,6 +44,23 @@ export function BookingPage() {
 
   if (!slot) return <p className="muted">Загружаем класс...</p>;
 
+  const canBook = slot.status === "available" && slot.freeSeats > 0;
+
+  if (!canBook) {
+    return (
+      <section className="screen">
+        <Link className="backLink" to={`/slots/${slotId}`}>Назад к классу</Link>
+        <div className="emptyState">
+          <h2>Запись недоступна</h2>
+          <p>
+            Этот класс уже заполнен или отменён студией. Выберите другой слот в расписании.
+          </p>
+          <Link className="primaryButton" to="/">К расписанию</Link>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="screen">
       <Link className="backLink" to={`/slots/${slotId}`}>Назад к классу</Link>

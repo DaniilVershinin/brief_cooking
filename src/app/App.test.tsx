@@ -31,6 +31,13 @@ describe("Chef Table client app", () => {
     expect(screen.getByText("Запись недоступна")).toHaveClass("disabled");
   });
 
+  it("does not render booking form for a directly opened cancelled slot", async () => {
+    renderApp("/book/slot-cancelled");
+
+    expect(await screen.findByRole("heading", { name: "Запись недоступна" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Подтвердить запись" })).not.toBeInTheDocument();
+  });
+
   it("creates a booking and shows it in my bookings", async () => {
     const user = userEvent.setup();
     renderApp("/book/slot-italy");
