@@ -2,7 +2,7 @@
 
 ## Goal
 
-Create test cases for MVP scenarios and fix 1 to 3 bugs found during verification.
+Create test cases for MVP scenarios and fix exactly 3 bugs found during verification.
 
 ## Related requirements
 
@@ -13,14 +13,14 @@ Create test cases for MVP scenarios and fix 1 to 3 bugs found during verificatio
 
 ## Prompts used
 
-- "реализовывай план!"
-- "продолжай"
+- "Ты QA-инженер. Сгенерируй тест-кейсы для MVP клиентского приложения кулинарной студии: позитивные сценарии, негативные сценарии и граничные случаи."
+- "Проведи проверку реализации, найди 3 дефекта, для каждого опиши симптом, связанные требования, причину, исправление, ручную проверку и предложи автотест."
 
 ## Work done
 
 - Added manual test cases in `docs/test-cases.md`.
 - Added automated tests for slot list rendering, booking creation, cancelled-slot blocking, and mock isolation.
-- Found and fixed documented bug(s) in `bugs/`.
+- Found and fixed 3 documented bugs in `bugs/`.
 
 ## Manual check
 

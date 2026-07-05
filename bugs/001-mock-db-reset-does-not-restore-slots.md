@@ -11,7 +11,7 @@ Automated tests mutate slot availability when a booking is created. The next tes
 
 ## Prompt used
 
-- "реализовывай план!"
+- "Ты QA-инженер. Проверь автотесты MVP и найди дефекты в mock API или тестовой изоляции. Для найденного дефекта опиши симптом, связанные требования, причину, исправление и ручную проверку."
 
 ## Root cause
 

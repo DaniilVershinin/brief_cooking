@@ -14,7 +14,8 @@ Implement the mobile client flow for viewing cooking class slots and opening cla
 
 ## Prompts used
 
-- "реализовывай план!"
+- "Ты frontend-разработчик. Реализуй мобильный React + TypeScript экран расписания кулинарных классов: список слотов на 7 дней, фильтры, empty state и переход к деталям."
+- "Используй mock API по описанному контракту и не добавляй функции создания или редактирования расписания, программ и шефов."
 
 ## Work done
 
