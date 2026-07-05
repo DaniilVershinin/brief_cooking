@@ -19,11 +19,14 @@ Create test cases for MVP scenarios and fix exactly 3 bugs found during verifica
 ## Work done
 
 - Added manual test cases in `docs/test-cases.md`.
-- Added automated tests for slot list rendering, booking creation, cancelled-slot blocking, and mock isolation.
+- Added automated tests for slot list rendering, booking creation, cancelled-slot blocking, direct unavailable booking route, non-active booking cancellation, and mock isolation.
 - Found and fixed 3 documented bugs in `bugs/`.
+- Bug 001: mock DB reset did not restore mutated slot availability.
+- Bug 002: direct booking route rendered a form for cancelled or sold-out slots.
+- Bug 003: mock API allowed cancellation of non-active bookings.
 
 ## Manual check
 
 - Run `npm run test:run`.
 - Run `npm run build`.
-- Open the dev server and verify main flows manually.
+- Open the dev server and verify main flows manually: schedule, details, booking, my bookings, review, direct unavailable booking page.

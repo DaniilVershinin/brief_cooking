@@ -65,3 +65,15 @@
 - Preconditions: one test creates a booking and mutates slot availability.
 - Steps: run another test afterwards.
 - Expected result: mock backend starts from the original dataset for every test.
+
+## TC-012: Direct URL for unavailable booking page
+
+- Preconditions: slot has status `cancelled_by_studio` or `sold_out`.
+- Steps: open `/book/slot-cancelled` or `/book/slot-sold-out` directly.
+- Expected result: app shows "Запись недоступна" and does not render the booking submit button.
+
+## TC-013: Cancellation of non-active booking
+
+- Preconditions: booking has status `cancelled_by_studio`, `cancelled_by_client`, or `completed`.
+- Steps: send cancellation request for that booking.
+- Expected result: API returns `409 BOOKING_NOT_ACTIVE`; slot availability is not changed.
